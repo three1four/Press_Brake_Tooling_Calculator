@@ -1,14 +1,18 @@
+import javafx.application.Application;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
+
+import static javafx.application.Application.launch;
 
 public class Main {
     static int[] tools = {10, 15, 20, 50, 100, 200, 300, 415, 830}; //available tools in mm
     static List<Integer> toolOut = new ArrayList<>();
 
     public static void main(String[] args) {
-
+        Application.launch(gui.class, args);
         Scanner sc = new Scanner(System.in);
 
         System.out.print("Required Length in inches: ");
