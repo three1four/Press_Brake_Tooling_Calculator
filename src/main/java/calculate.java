@@ -55,7 +55,7 @@ public class calculate {
         return str.concat("]");
     }
     //calculateGreedy(lengthMM);
-    public void calculateGreedy ( int length){
+    /*public void calculateGreedy ( int length){
         int currentLength = 0;
         List<Integer> usedTools = new ArrayList<>();
         for (int i = tools.length - 1; i >= 0; i--) {
@@ -68,7 +68,8 @@ public class calculate {
         System.out.println(usedTools);
 
 
+     */
+
     }
 
 
-}

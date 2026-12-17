@@ -14,35 +14,38 @@ import javafx.scene.layout.VBox;
 
 
 public class GUI extends Application {
-    static Label lengthMM = new Label();
-    static Label result = new Label();
-
+    private final Label lengthMM = new Label();
+    private final Label result = new Label();
+    private final TextField length = new TextField();
+    private final RadioButton button1 = new RadioButton("Undersize to nearest 5mm");
+    private final int maxTooling = 100;
     public void start(Stage stage) {
 
         Label prompt = new Label("Enter Length (in): ");
-        TextField length = new TextField();
         length.setMaxWidth(100);
 
-        RadioButton button1 = new RadioButton("Undersize to nearest 5mm");
         button1.setSelected(true);
-        button1.setLineSpacing(200);
 
         RadioButton button2 = new RadioButton("Exact Length");
-        button2.setLineSpacing(400);
 
         ToggleGroup grp = new ToggleGroup();
         button1.setToggleGroup(grp);
         button2.setToggleGroup(grp);
         button1.setSelected(true);
 
-        VBox buttons = new VBox(button1, button2);
+
+        grp.selectedToggleProperty().addListener((observable, oldValue, newValue) -> {
+            setResults();
+        });
+
+        VBox buttons = new VBox(10, button1, button2);
 
         Label conversion = new Label("Length in mm: ");
 
 
         Label tooling = new Label("Optimal Tooling: ");
 
-        HBox hBox1 = new HBox(prompt, length, buttons );
+        HBox hBox1 = new HBox(prompt, length, buttons);
         hBox1.setSpacing(10);
 
         HBox hBox2 = new HBox(conversion, lengthMM);
@@ -57,28 +60,11 @@ public class GUI extends Application {
         layout.setPadding(new Insets(10));
 
         length.textProperty().addListener((observable, oldValue, newValue) -> {
-            if (!newValue.isEmpty()){
-                try {
-                    float f = Float.parseFloat(newValue);
-                    if (f < 0) {
-                        throw new NumberFormatException();
-                    }
-                    calculate calc = new calculate(f, button1.isSelected());
-                    lengthMM.setText(String.valueOf(calc.getLength()));
-                    String usedTools = calc.calculateDP();
-                    result.setText(usedTools);
-                } catch (NumberFormatException e) {
-                    result.setText("Invalid Input");
-                    lengthMM.setText("");
-                }
-            } else {
-                result.setText("");
-                lengthMM.setText("");
-            }
-
+            setResults();
         });
 
-        Scene scene = new Scene(layout, 400,200);
+
+        Scene scene = new Scene(layout, 400, 200);
         stage.setTitle("TOOLING");
         stage.setOnCloseRequest(event -> Platform.exit());
         stage.centerOnScreen();
@@ -87,8 +73,29 @@ public class GUI extends Application {
         stage.show();
 
 
+    }
+
+    void setResults() {
+
+        if (!length.getText().isEmpty()) {
+            try {
+                float f = Float.parseFloat(length.getText());
+                if (!Float.isFinite(f) || f <= 0 || f > 100) {
+                    throw new NumberFormatException();
+                }
+                calculate calc = new calculate(f, button1.isSelected());
+                lengthMM.setText(String.valueOf(calc.getLength()));
+                String usedTools = calc.calculateDP();
+                result.setText(usedTools);
+            } catch (NumberFormatException e) {
+                result.setText("Invalid Input");
+                lengthMM.setText("");
+            }
+        } else {
+            result.setText("");
+            lengthMM.setText("");
+        }
 
 
     }
-
 }
