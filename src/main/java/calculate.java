@@ -6,16 +6,22 @@ public class calculate {
     static int[] tools = {10, 15, 20, 50, 100, 200, 300, 415, 830}; //available tools in mm
     static List<Integer> toolOut = new ArrayList<>();
     static int length;
+    boolean round;
 
-    public calculate(float lengthFL){
+    public calculate(float lengthFL, boolean round){
         length = (int) (lengthFL*25.4);
-
+        this.round = round;
+    }
+    public int getLength(){
+        return length;
     }
     public String calculateDP() {
         String str = "[ ";
 
         toolOut.clear();
-        length -= length % 5;
+        if (round){
+            length -= length % 5;
+        }
 
         int[] dp = new int[length + 1]; //array for each individual length
         int [] usedTools = new int [length + 1];
@@ -34,8 +40,8 @@ public class calculate {
         }
         int remaining = length;
 
-        if (dp[length]== (length+1)) {
-            return "";
+        if (dp[length] == (length+1)) {
+            return "No such tooling";
         }
 
         while (remaining > 0) {
