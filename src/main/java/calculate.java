@@ -3,25 +3,26 @@ import java.util.Arrays;
 import java.util.List;
 
 public class calculate {
-    static int[] tools = {10, 15, 20, 50, 100, 200, 300, 415, 830}; //available tools in mm
-    static List<Integer> toolOut = new ArrayList<>();
-    static int length;
-    boolean round;
+    int[] tools = {10, 15, 20, 50, 100, 200, 300, 415, 830}; //available tools in mm
+    List<Integer> toolOut = new ArrayList<>();
+    int length;
+    int tolerance = 0;
+    int target;
 
-    public calculate(float lengthFL, boolean round){
+    public calculate(float lengthFL, int tolerance){
         length = (int) (lengthFL*25.4);
-        this.round = round;
+        this.tolerance = tolerance;
     }
     public int getLength(){
         return length;
     }
+    public int getTarget() {return target;}
+    public List<Integer> getToolOut () {return List.copyOf(toolOut);}
     public String calculateDP() {
         String str = "[ ";
 
         toolOut.clear();
-        if (round){
-            length -= length % 5;
-        }
+
 
         int[] dp = new int[length + 1]; //array for each individual length
         int [] usedTools = new int [length + 1];
@@ -39,8 +40,16 @@ public class calculate {
             }
         }
         int remaining = length;
+        for (int i = tolerance; i > 0 && remaining > 1; i--) {
+            if (dp[remaining] != (length + 1)) {
+                break;
+            }
+                remaining--;
+        }
 
-        if (dp[length] == (length+1)) {
+        target = remaining;
+
+        if (dp[remaining] == (length+1)) {
             return "No such tooling";
         }
 
