@@ -6,7 +6,7 @@ public class calculate {
     int[] tools = {10, 15, 20, 50, 100, 200, 300, 415, 830}; //available tools in mm
     List<Integer> toolOut = new ArrayList<>();
     int length;
-    int tolerance = 0;
+    int tolerance;
     int target;
 
     public calculate(float lengthFL, int tolerance){
@@ -17,7 +17,7 @@ public class calculate {
         return length;
     }
     public int getTarget() {return target;}
-    public List<Integer> getToolOut () {return List.copyOf(toolOut);}
+    public List <Integer> getToolOut () {return List.copyOf(toolOut);}
     public String calculateDP() {
         String str = "[ ";
 
@@ -47,11 +47,13 @@ public class calculate {
                 remaining--;
         }
 
-        target = remaining;
 
         if (dp[remaining] == (length+1)) {
+            target = remaining;
             return "No such tooling";
         }
+        target = remaining;
+
 
         while (remaining > 0) {
             toolOut.add(usedTools[remaining]);
